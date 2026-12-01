@@ -22,12 +22,12 @@ const Diapo = ({ images }: DiapoProps) => {
   const handleRandom = () => {
     if (images.length <= 1) return; // Pas besoin de random si une seule image
 
-    let randomIndex = imageIndex;
-    while (randomIndex === imageIndex) {
-      randomIndex = Math.floor(Math.random() * images.length);
-    }
+      let randomIndex = imageIndex;
+      while (randomIndex === imageIndex) {
+        randomIndex = Math.floor(Math.random() * images.length);
+      }
 
-    setImageIndex(randomIndex);
+      setImageIndex(randomIndex);
   };
 
   const image = images[imageIndex];

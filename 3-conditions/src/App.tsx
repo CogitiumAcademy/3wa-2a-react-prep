@@ -8,6 +8,7 @@ function App() {
   
   const quantite = 0
   //const quantite = null
+  //const quantite = undefined ;
   //let quantite
 
   const isLoggedIn = true

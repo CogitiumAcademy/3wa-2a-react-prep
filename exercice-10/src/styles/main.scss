@@ -1,0 +1,310 @@
+@import "variables";
+@import "reset";
+@import "mixins";
+
+/* Layout général */
+main {
+  @include container;
+  margin-top: $space-l;
+}
+
+/* Titres */
+h1 {
+  font-size: 2rem;
+  margin-bottom: $space-m;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: $space-s;
+}
+
+p {
+  margin-bottom: $space-s;
+  line-height: 1.5;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: $space-l;
+}
+
+/* HERO */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+  gap: $space-l;
+  align-items: center;
+}
+
+.home-hero-text h1 {
+  font-size: 2.4rem;
+  margin-bottom: $space-m;
+}
+
+.home-hero-text p {
+  margin-bottom: $space-m;
+  line-height: 1.6;
+}
+
+.home-hero-text button {
+  @include btn;
+  font-size: 1rem;
+}
+
+.home-hero-note {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: $space-s;
+}
+
+/* Bloc à droite du hero */
+.home-hero-highlight {
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  color: $color-light;
+  border-radius: $radius;
+  padding: $space-l;
+  box-shadow: $shadow;
+}
+
+.home-hero-highlight h2 {
+  margin-bottom: $space-s;
+}
+
+.home-hero-highlight p {
+  margin-bottom: $space-s;
+}
+
+/* Badge */
+.home-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 0.8rem;
+  margin-bottom: $space-s;
+}
+
+/* FEATURES */
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $space-m;
+}
+
+.home-feature {
+  background: #f9fafb;
+  border-radius: $radius;
+  padding: $space-m;
+  border: 1px solid $color-muted;
+
+  h3 {
+    margin-bottom: $space-s;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  code {
+    background: #e5e7eb;
+    border-radius: 4px;
+    padding: 0 0.3rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* DESTINATIONS POPULAIRES */
+.home-popular {
+  margin-top: $space-m;
+}
+
+.home-popular-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-m;
+
+  h2 {
+    margin: 0;
+  }
+
+  button {
+    @include btn;
+  }
+}
+
+.home-popular-duration {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.home-popular-price {
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+}
+
+
+/* Navbar */
+nav {
+  background: $color-primary;
+  color: $color-light;
+  padding: $space-s $space-l;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+
+ .nav-link {
+  color: #eee;
+  text-decoration: none;
+  padding-bottom: 0.4rem;
+  }
+
+  .nav-link:hover {
+    color: #ccc;
+  }
+
+  .nav-link.active {
+   
+    border-bottom: 2px solid #eee;
+  }
+
+  
+}
+
+
+
+
+
+
+
+/* Liens dans le contenu */
+a {
+  color: $color-primary;
+  text-decoration: none;
+  font-weight: 500;
+
+  &:hover {
+    color: $color-primary-light;
+  }
+}
+
+/* Listes */
+ul {
+  list-style: none;
+  margin-top: $space-m;
+
+  li {
+    padding: $space-s 0;
+    border-bottom: 1px solid $color-muted;
+
+    strong {
+      color: $color-primary;
+    }
+  }
+}
+
+/* Boutons */
+button {
+  @include btn;
+  margin-top: $space-m;
+}
+
+/* Messages d’erreur */
+.error,
+.not-found {
+  color: $color-danger;
+  font-weight: 600;
+}
+
+/* Cartes génériques */
+.card {
+  background: lighten($color-muted, 20%);
+  border-radius: $radius;
+  padding: $space-m;
+  margin-top: $space-m;
+  border: 1px solid $color-muted;
+}
+
+
+/* Grille des destinations */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: $space-l;
+  margin-top: $space-l;
+}
+
+/* Carte */
+.destination-card {
+  background: $color-light;
+  border: 1px solid $color-muted;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: $space-m;
+  text-align: center;
+
+  h2 {
+    margin: $space-s 0;
+  }
+
+  p {
+    color: darken($color-primary, 15%);
+    margin-bottom: $space-s;
+  }
+}
+
+/* Image de la carte */
+.destination-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: $radius;
+  margin-bottom: $space-s;
+}
+
+/* Image dans la page détails */
+.destination-detail-img {
+  width: 100%;
+  max-width: 600px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: $radius;
+  display: block;
+  margin: $space-m auto;
+}
+
+/* Carte avec hover */
+.destination-card {
+  background: $color-light;
+  border: 1px solid $color-muted;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  padding: $space-m;
+  text-align: center;
+  overflow: hidden; // indispensable pour le zoom propre
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    border-color: lighten($color-primary, 25%);
+  }
+
+  h2 {
+    margin: $space-s 0;
+    transition: color 0.25s ease;
+  }
+
+  &:hover h2 {
+    color: $color-primary;
+  }
+
+  p {
+    color: darken($color-primary, 15%);
+    margin-bottom: $space-s;
+  }
+}
+

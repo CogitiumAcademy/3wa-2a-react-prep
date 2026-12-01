@@ -1,20 +1,31 @@
 const Form7 = () => {
   const handleSubmit = (formData: FormData) => {
     const username = formData.get('username');
+    const firstname = formData.get('firstname');
 
-    console.log('New User :', username);
+    console.log('New User :', username, 'Firstname :', firstname);
   };
 
   return (
     <form action={handleSubmit}>
-      <label htmlFor="username">Username :</label>
+      
+      <label htmlFor="username">Username :
+        <input
+          id="username"
+          type="text"
+          name="username"
+          required
+        />
+      </label>
 
-      <input
-        id="username"
-        type="text"
-        name="username"
-        required
-      />
+      <label htmlFor="firstname">Firstname :
+        <input
+          id="firstname"
+          type="text"
+          name="firstname"
+          required
+        />
+      </label>
 
       <button type="submit">Ajouter</button>
     </form>

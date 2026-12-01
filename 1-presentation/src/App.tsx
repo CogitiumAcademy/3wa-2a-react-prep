@@ -129,7 +129,7 @@ function App() {
     <>
       <Hello firstname="Magali" />
       <Hello firstname="Jean" />
-      <Hello firstname="Perre" />
+      <Hello firstname="Pierre" />
     </>
   )
 }
